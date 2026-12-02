@@ -21,7 +21,7 @@ public class Snake extends Agent
 	/**
      * Logger de la classe
      */
-    private static final Logger logger = LoggerFactory.getLogger(RandomStrategie.class);
+    private static final Logger logger = LoggerFactory.getLogger(Snake.class);
 	
 	AgentAction lastAction;
 

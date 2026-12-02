@@ -3,6 +3,7 @@ package snake.pattern.archi;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Random;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,6 +13,7 @@ import snake.pattern.agent.Fabrique;
 import snake.pattern.agent.FabriqueSnake;
 import snake.pattern.agent.strategie.RandomStrategie;
 import snake.pattern.archi.model.InputMap;
+import snake.pattern.objets.Objet;
 import snake.pattern.utils.enumTypes.ColorSnake;
 import snake.pattern.utils.features.FeaturesItem;
 import snake.pattern.utils.features.FeaturesSnake;
@@ -27,18 +29,24 @@ public class SnakeGame extends Game
      * Logger de classe
      */
     private static final Logger logger = LoggerFactory.getLogger(SnakeGame.class);
+    private final Random random = new Random();
+
 
     InputMap inputMap;
 
     List<Agent> agents;
-    List<FeaturesItem> items;
+    List<Objet> objets;
     
     public SnakeGame (int maxTurn, Long time, InputMap inputMap)
     {
         super(maxTurn, time);
         this.inputMap = inputMap;
         agents = new ArrayList<>();
-        items = inputMap.getStart_items();
+        objets = new ArrayList<>();
+
+        for (FeaturesItem item : inputMap.getStart_items()) {
+            logger.info("{}", item.getItemType());
+        }
 
         for (FeaturesSnake snake : inputMap.getStart_snakes()) {
             logger.info("{}", snake);
@@ -59,6 +67,15 @@ public class SnakeGame extends Game
     {
         logger.info("Début de la partie");
         
+        objets.clear();
+        /**
+         * Création des objets à partir de featureItem de InputMap
+         */
+        for (FeaturesItem item : inputMap.getStart_items()) 
+        {
+            logger.debug("creation {}", item.getItemType());
+            objets.add(new Objet((item)));
+        }
         /**
          * Création d'agent snake avec les informations présentes dans la liste de featureSnake de inputMap
          */
@@ -66,7 +83,7 @@ public class SnakeGame extends Game
         Fabrique fabrique = new FabriqueSnake();
         for (FeaturesSnake snakeInfo : inputMap.getStart_snakes()) 
         {
-            logger.debug("creation sanke one");
+            logger.debug("creation snake");
             agents.add(fabrique.créerAgent(snakeInfo, new RandomStrategie()));
         }
 
@@ -89,7 +106,7 @@ public class SnakeGame extends Game
             agent.getStrategie().moveAgent(agent); // retourne une AgentAction (à utiliser dans )
         }
         inBound();
-        apples();
+        gererObjets();
         notifierObservateurs();
     }
 
@@ -131,7 +148,21 @@ public class SnakeGame extends Game
 
     public ArrayList<FeaturesItem> getItems() 
     {
-        return new ArrayList<>(items);
+        logger.debug("getting objects");
+        ArrayList<FeaturesItem> items = new ArrayList<>();
+        for (Objet objet : objets) 
+        {
+            logger.debug("one object ...");
+            items.add(new FeaturesItem(objet.getX(), objet.getY(), objet.getType()));   // à adapter au nom réel dans ta classe Agent
+        }
+
+        logger.debug("printing objects");
+        for (FeaturesItem item : items)
+        {
+            logger.debug("{}", item.getItemType());
+        }
+
+        return items;
     }
     
     /**
@@ -156,36 +187,96 @@ public class SnakeGame extends Game
         }
     }
 
-    private void apples()
+    private void gererObjets()
     {
         for (Agent agent : agents)
         {
             Position head = agent.getPosition().getFirst();
-            boolean pommeMangee = false;
 
-
-            //Attendre le tour suivant pour aggrandir l'agent
+            // Attendre le tour suivant pour agrandir l'agent
             if (agent.getCroissance())
-            {
                 agent.setCroissance(false);
-            }
             else
-            {
                 agent.getPosition().removeLast();
-            }
 
-            Iterator<FeaturesItem> it = items.iterator();
-            while (it.hasNext())
+            for (Objet objet : objets)
             {
-                FeaturesItem item = it.next();
-                if (item.getX() == head.getX() && item.getY() == head.getY())
+                if (objet.getX() == head.getX() && objet.getY() == head.getY())
                 {
-                    it.remove();        // la pomme disparaît
-                    agent.setCroissance(true);
-                    logger.info("Une pomme a été mangée en ({}, {})", head.getX(), head.getY());
-                    break;              // une seule pomme par case
+                    logger.info("{} rencontré en ({}, {})", objet.getType(), head.getX(), head.getY());
+                    appliquerEffet(objet, agent);
+                    break;   // un seul objet par case
                 }
             }
         }
+    }
+
+    /**
+     * Applique l'effet d'un objet sur l'agent qui vient de le toucher
+     */
+    private void appliquerEffet(Objet objet, Agent agent)
+    {
+        switch (objet.getType())
+        {
+            case APPLE ->
+            {
+                agent.setCroissance(true);   // grandit au tour suivant
+                deplacerObjet(objet);        // la pomme réapparaît ailleurs
+            }
+
+            // case Malus -> { ... }
+
+            default -> logger.warn("Type d'objet non géré : {}", objet.getType());
+        }
+    }
+
+    private void deplacerObjet(Objet objet)
+    {
+        List<Position> libres = new ArrayList<>();
+
+        for (int x = 0; x < inputMap.getSizeX(); x++)
+        {
+            for (int y = 0; y < inputMap.getSizeY(); y++)
+            {
+                if (estLibre(x, y))
+                {
+                    libres.add(new Position(x, y));
+                }
+            }
+        }
+
+        if (libres.isEmpty())
+        {
+            logger.warn("Aucune case libre pour déplacer l'objet");
+            return;
+        }
+
+        Position nouvelle = libres.get(random.nextInt(libres.size()));
+        objet.setX(nouvelle.getX());
+        objet.setY(nouvelle.getY());
+        logger.debug("Objet déplacé en ({}, {})", nouvelle.getX(), nouvelle.getY());
+    }
+
+    /**
+     * Une case est libre si aucun segment de snake ni aucun objet ne l'occupe
+     */
+    private boolean estLibre(int x, int y)
+    {
+        for (Agent agent : agents)
+        {
+            for (Position p : agent.getPosition())
+            {
+                if (p.getX() == x && p.getY() == y)
+                    return false;
+            }
+        }
+
+        for (Objet o : objets)
+        {
+            if (o.getX() == x && o.getY() == y)
+                return false;
+        }
+
+        return true;
     }
 }

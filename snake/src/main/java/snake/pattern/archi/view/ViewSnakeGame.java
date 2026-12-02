@@ -6,12 +6,14 @@ import javax.swing.*;
 
 
 import snake.pattern.archi.view.Panel.PanelSnakeGame;
+import snake.pattern.objets.Objet;
 import snake.pattern.utils.Observateur;
 import snake.pattern.archi.SnakeGame;
 import snake.pattern.archi.controller.AbstractController;
 import snake.pattern.archi.model.InputMap;
 
 import java.awt.*;
+import java.util.ArrayList;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -77,7 +79,7 @@ public class ViewSnakeGame implements Observateur
      */
     @Override
     public void actualiser(int curentTurn) 
-    {
+    {   
         logger.debug("actualisation ...");
         panelSnakeGame.updateInfoGame(game.getSnakes(), game.getItems());
         panelSnakeGame.repaint();
