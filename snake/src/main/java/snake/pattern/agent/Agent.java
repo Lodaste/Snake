@@ -21,9 +21,12 @@ public abstract class Agent
         this.position = position;
     }
 
-    public abstract void updatePosition(AgentAction lastAction);
+    public abstract void updatePosition(AgentAction ation);
     public abstract AgentAction getLastAction();
     public abstract void setLastAction(AgentAction lastAction);
+
+    public abstract boolean getCroissance();
+    public abstract void setCroissance(boolean flag);
 
     public SnakeStrategie getStrategie() {
         return strategie;

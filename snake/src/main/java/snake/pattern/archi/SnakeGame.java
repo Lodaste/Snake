@@ -1,6 +1,7 @@
 package snake.pattern.archi;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -88,6 +89,7 @@ public class SnakeGame extends Game
             agent.getStrategie().moveAgent(agent); // retourne une AgentAction (à utiliser dans )
         }
         inBound();
+        apples();
         notifierObservateurs();
     }
 
@@ -151,6 +153,39 @@ public class SnakeGame extends Game
                 head.setY(0);
             else if (head.getY() < 0)
                 head.setY(y - 1);
+        }
+    }
+
+    private void apples()
+    {
+        for (Agent agent : agents)
+        {
+            Position head = agent.getPosition().getFirst();
+            boolean pommeMangee = false;
+
+
+            //Attendre le tour suivant pour aggrandir l'agent
+            if (agent.getCroissance())
+            {
+                agent.setCroissance(false);
+            }
+            else
+            {
+                agent.getPosition().removeLast();
+            }
+
+            Iterator<FeaturesItem> it = items.iterator();
+            while (it.hasNext())
+            {
+                FeaturesItem item = it.next();
+                if (item.getX() == head.getX() && item.getY() == head.getY())
+                {
+                    it.remove();        // la pomme disparaît
+                    agent.setCroissance(true);
+                    logger.info("Une pomme a été mangée en ({}, {})", head.getX(), head.getY());
+                    break;              // une seule pomme par case
+                }
+            }
         }
     }
 }
