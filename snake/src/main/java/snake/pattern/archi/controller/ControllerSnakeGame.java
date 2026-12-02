@@ -4,10 +4,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import snake.pattern.archi.SnakeGame;
-import snake.pattern.archi.model.InputMap;
 import snake.pattern.archi.view.ViewCommand;
 import snake.pattern.archi.view.ViewSnakeGame;
 
+/**
+ * Controlleur concret pour le SnakeGame
+ * ControllerSnakeGame
+ */
 public class ControllerSnakeGame extends AbstractController
 {
     /**
@@ -15,23 +18,14 @@ public class ControllerSnakeGame extends AbstractController
      */
     private static final Logger logger = LoggerFactory.getLogger(ControllerSnakeGame.class);
 
-    public ControllerSnakeGame(int maxTurn, Long time, String map)
+    public ControllerSnakeGame(SnakeGame game)
     {
-        game = new SnakeGame(maxTurn, time);     //Hériter de game par Abstract controlleur
+       this.game = game;    //Hériter de game par Abstract controlleur
 
-        InputMap inputMap = new InputMap(map);
-        //snake/src/main/resources/layouts/alone.lay
+        ViewSnakeGame viewGame= new ViewSnakeGame(game.getInputMap(), this, game); //une vue de jeu qui est un Observateur
+        ViewCommand viewCommand = new ViewCommand(this, game); // une vue de commandes 
 
-        ViewSnakeGame viewGame= new ViewSnakeGame(inputMap); //une vue de jeu
-
-        ViewCommand viewCommand = new ViewCommand(this); // une vue de commandes
-
-        //Ajouter les Observateurs
-        game.enregistrerObservateur(viewGame);
-        game.enregistrerObservateur(viewCommand);
-        
-        
-        
+        game.init();
     }
 
     @Override

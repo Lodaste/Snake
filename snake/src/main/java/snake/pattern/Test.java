@@ -1,10 +1,15 @@
 package snake.pattern;
 
+import snake.pattern.archi.Game;
 import snake.pattern.archi.SimpleGame;
+import snake.pattern.archi.SnakeGame;
+import snake.pattern.archi.controller.AbstractController;
 import snake.pattern.archi.controller.ControllerSimpleGame;
 import snake.pattern.archi.controller.ControllerSnakeGame;
+import snake.pattern.archi.model.InputMap;
 import snake.pattern.archi.view.ViewCommand;
 import snake.pattern.archi.view.ViewSimpleGame;
+
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,29 +26,26 @@ public class Test
 
     public static void main(String[] args) 
     {
-        logger.debug("test");
+       /*  logger.debug("test");
         logger.info("test");
         logger.warn("test");
         logger.error("test");
-        //ControllerSimpleGame controllerSimpleGame = new ControllerSimpleGame(10, (long) 1000);
+        */
 
-        ControllerSnakeGame controllerSnakeGame = new ControllerSnakeGame(10, (long) 1000, "snake/src/main/resources/layouts/alone.lay");
+        SnakeGame snakeGame = new SnakeGame(50, Long.valueOf(500), new InputMap("snake/src/main/resources/layouts/smallArenaNoWall.lay"));
+        //snake/src/main/resources/layouts/smallArenaNoWall.lay
+        //snake/src/main/resources/layouts/aloneNoWall.lay
+        ControllerSnakeGame controllerSnakeGame = new ControllerSnakeGame(snakeGame);
 
 
 
 
 
 
-        /*
-        SimpleGame game = new SimpleGame(10, Long.valueOf(2000)); //temps ebtre chaque tours x/1000 secondes
+        /* 
+        Game game = new SimpleGame(10, Long.valueOf(2000)); //temps ebtre chaque tours x/1000 secondes
         
-        ViewSimpleGame viewGame= new ViewSimpleGame(); //une vue de jeu
-
-        ViewCommand viewCommand = new ViewCommand(); // une vue de commandes
-
-        //Ajouter les Observateurs
-        game.enregistrerObservateur(viewGame);
-        game.enregistrerObservateur(viewCommand);
+        AbstractController simple = new ControllerSimpleGame(game);
 
         logger.info(("Démmarage du test"));
 
@@ -53,5 +55,6 @@ public class Test
 
         logger.info("Fin du test");
         */
+        
     }
 }
