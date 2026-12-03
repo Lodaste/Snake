@@ -75,24 +75,8 @@ public class RandomStrategie implements SnakeStrategie
 
         logger.debug("moving : {}", action);
 
-        //Mettre à jour la position
-        int x = agent.getPosition().getFirst().getX();
-        int y = agent.getPosition().getFirst().getY();
-        logger.debug("x : {}, y : {}", x, y);
-        switch (action) 
-        {
-            case AgentAction.MOVE_UP -> --y;
-            case AgentAction.MOVE_DOWN -> ++y;
-            case AgentAction.MOVE_RIGHT -> ++x;
-            case AgentAction.MOVE_LEFT -> --x;
+        agent.updatePosition(action);
 
-            default -> logger.error("Mouvement Impossible"); // Renvoyer une erreur
-
-        }
-        logger.debug("x : {}, y : {}", x, y);
-
-
-        agent.getPosition().addFirst(new Position(x, y));
         agent.setLastAction(action);
     }
 
