@@ -10,6 +10,8 @@ import org.slf4j.LoggerFactory;
 import snake.pattern.agent.strategie.RandomStrategie;
 import snake.pattern.agent.strategie.SnakeStrategie;
 import snake.pattern.utils.enumTypes.AgentAction;
+import snake.pattern.utils.enumTypes.ColorSnake;
+import snake.pattern.utils.features.FeaturesSnake;
 import snake.pattern.utils.features.Position;
 
 /**
@@ -23,16 +25,45 @@ public class Snake extends Agent
      */
     private static final Logger logger = LoggerFactory.getLogger(Snake.class);
 	
-	AgentAction lastAction;
+	
 
-	Boolean croissance;
+    AgentAction lastAction;
+	ColorSnake colorSnake;
+	
+	boolean isInvincible;
+	boolean isSick;
 
-	public Snake(SnakeStrategie strategie,ArrayList<Position> position)
+	boolean croissance;
+
+	int toursMalade;
+	int toursInvincible;
+    
+  
+
+	public Snake(SnakeStrategie strategie, ArrayList<Position> positions, AgentAction lastAction, ColorSnake colorSnake, boolean isInvincible, boolean isSick)
 	{
-		super(strategie, position);
+		super(strategie, positions);
 		croissance = false;
-		lastAction = AgentAction.MOVE_DOWN;
+		this.lastAction  = lastAction;
+		this.colorSnake = colorSnake;
+		this.isInvincible = isInvincible;
+		this.isSick = isSick;
 
+		toursInvincible = 0;
+		toursMalade = 0;
+	}
+
+	public Snake(SnakeStrategie strategie, FeaturesSnake features)
+	{
+		super(strategie, features.getPositions());
+		croissance = false;
+		this.lastAction  = features.getLastAction();
+		this.colorSnake = features.getColorSnake();
+		this.isInvincible = features.isInvincible();
+		this.isSick = features.isSick();
+
+		toursInvincible = 0;
+		toursMalade = 0;
 	}
 
 	/**	(non-Javadoc)
@@ -60,28 +91,59 @@ public class Snake extends Agent
         logger.debug("x : {}, y : {}", x, y);
 	}
 
-	public SnakeStrategie getStrategie() {
-		return strategie;
+	public void updateState()
+	{
+		if (toursMalade > 0)
+		{
+			toursMalade--;
+			if (toursMalade == 0)
+				isSick = false;
+		}
+
+		if (toursInvincible > 0)
+		{
+			toursInvincible--;
+			if (toursInvincible == 0)
+				isInvincible = false;
+		}
 	}
 
-	public void setStrategie(SnakeStrategie strategie) {
-		this.strategie = strategie;
-	}
-
-	public ArrayList<Position> getPosition() {
-		return position;
-	}
-
-	public void setPosition(ArrayList<Position> position) {
-		this.position = position;
+	public static Logger getLogger() {
+		return logger;
 	}
 
 	public AgentAction getLastAction() {
 		return lastAction;
 	}
 
-	public void setLastAction(AgentAction lasAction) {
-		this.lastAction = lasAction;
+	public void setLastAction(AgentAction lastAction) {
+		this.lastAction = lastAction;
+	}
+
+	public ColorSnake getColorSnake() {
+		return colorSnake;
+	}
+
+	public void setColorSnake(ColorSnake colorSnake) {
+		this.colorSnake = colorSnake;
+	}
+
+	public boolean isInvincible() {
+		return isInvincible;
+	}
+
+	public void setInvincible(boolean isInvincible) {
+		if(isInvincible) toursInvincible = 20;
+		this.isInvincible = isInvincible;
+	}
+
+	public boolean isSick() {
+		return isSick;
+	}
+
+	public void setSick(boolean isSick) {
+		if(isSick) toursInvincible = 20;
+		this.isSick = isSick;
 	}
 
 	public boolean getCroissance() {
@@ -90,7 +152,5 @@ public class Snake extends Agent
 
 	public void setCroissance(boolean croissance) {
 		this.croissance = croissance;
-	}
-
-	
+	}	
 }

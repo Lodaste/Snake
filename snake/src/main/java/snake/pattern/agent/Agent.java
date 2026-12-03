@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 import snake.pattern.agent.strategie.SnakeStrategie;
 import snake.pattern.utils.enumTypes.AgentAction;
+import snake.pattern.utils.enumTypes.ColorSnake;
 import snake.pattern.utils.features.Position;
 
 /**
@@ -13,12 +14,12 @@ import snake.pattern.utils.features.Position;
 public abstract class Agent
 {
     SnakeStrategie strategie;
-    ArrayList<Position> position;
+    ArrayList<Position> positions;
     
-    public Agent(SnakeStrategie strategie, ArrayList<Position> position)
+    public Agent(SnakeStrategie strategie, ArrayList<Position> positions)
     {
         this.strategie = strategie;
-        this.position = position;
+        this.positions = new ArrayList<>(positions);
     }
 
     public abstract void updatePosition(AgentAction ation);
@@ -27,6 +28,16 @@ public abstract class Agent
 
     public abstract boolean getCroissance();
     public abstract void setCroissance(boolean flag);
+
+    public abstract ColorSnake getColorSnake();
+
+    public abstract boolean isInvincible();
+    public abstract void setInvincible(boolean isInvincible);
+    
+    public abstract boolean isSick();
+    public abstract void setSick(boolean isSick);
+
+    
 
     public SnakeStrategie getStrategie() {
         return strategie;
@@ -37,11 +48,11 @@ public abstract class Agent
     }
 
     public ArrayList<Position> getPosition() {
-        return position;
+        return positions;
     }
 
     public void setPosition(ArrayList<Position> position) {
-        this.position = position;
+        this.positions = position;
     }
 
     
