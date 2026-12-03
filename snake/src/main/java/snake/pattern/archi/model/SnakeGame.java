@@ -110,6 +110,7 @@ public class SnakeGame extends Game
         {
             agent.getStrategie().moveAgent(agent); // retourne une AgentAction (à utiliser dans )
         }
+        gererMurs();
         inBound();
         gererObjets();
         notifierObservateurs();
@@ -304,6 +305,11 @@ public class SnakeGame extends Game
      */
     private boolean estLibre(int x, int y)
     {
+
+        // Un mur n'est jamais une case libre
+        if (inputMap.get_walls()[x][y])
+            return false;
+
         for (Agent agent : agents)
         {
             for (Position p : agent.getPosition())
@@ -322,6 +328,9 @@ public class SnakeGame extends Game
         return true;
     }
 
+    /**
+     * Quand une pomme est mangée un objet peut apparaitre de façon aléatoire
+     */
     private void objetAlea()
     {
         if (random.nextDouble() >= probaObjetAleatoire)
@@ -341,5 +350,114 @@ public class SnakeGame extends Game
 
         objets.add(new Objet(pos.getX(), pos.getY(), type));
         logger.info("{} généré en ({}, {})", type, pos.getX(), pos.getY());
+    }
+
+    private void gererMurs()
+    {
+        boolean[][] murs = inputMap.get_walls();
+
+        Iterator<Agent> it = agents.iterator();
+        while (it.hasNext())
+        {
+            Agent agent = it.next();
+            Position head = agent.getPosition().getFirst();
+
+            if (murs[head.getX()][head.getY()] && !agent.isInvincible())
+            {
+                logger.info("Snake détruit contre un mur en ({}, {})", head.getX(), head.getY());
+                it.remove();
+            }
+        }
+    }
+
+    /**
+     * Détruire les snake qui touchent un corps ou perde leur duel
+     */
+    private void gererCollisions()
+    {
+        List<Agent> detruits = new ArrayList<>();
+
+        //Itérer sur les agents --> Une seule fonction ?
+        for (Agent agent : agents)
+        {
+            if (agent.isInvincible())//Pas pris en compte
+                continue;
+
+            if (estDetruit(agent))
+                detruits.add(agent);
+        }
+
+        // Retrait après coup : le résultat ne dépend pas de l'ordre dans la liste
+        agents.removeAll(detruits);
+    }
+
+    /**
+     * Vérifier si un agent doit être détruit
+     * @param agent
+     * @return vrai si l'agent doit être détruit
+     */
+    private boolean estDetruit(Agent agent)
+    {
+        Position head = agent.getPosition().getFirst();
+
+        for (Agent autre : agents)
+        {
+            List<Position> corps = autre.getPosition();
+
+            if (autre == agent)
+            {
+                // Son propre corps, sans la tête (index 0)
+                if (toucheSegments(head, corps ))
+                {
+                    logger.info("Snake détruit : collision avec son propre corps");
+                    return true;
+                }
+            }
+            else if (memeCase(head, corps.getFirst()))
+            {
+                // Tête contre tête : le plus petit meurt, à égalité les deux meurent
+                if (agent.getPosition().size() <= corps.size())
+                {
+                    logger.info("Snake détruit : tête contre tête ({} contre {})",
+                            agent.getPosition().size(), corps.size());
+                    return true;
+                }
+                // Sinon rien il a gagné
+            }
+            else if (toucheSegments(head, corps))
+            {
+                logger.info("Snake détruit : collision avec le corps d'un autre snake");
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * 
+     * @param head 
+     * @param corps
+     * @param debut
+     * @return
+     */
+    private boolean toucheSegments(Position head, List<Position> corps)
+    {
+        for (int i = 1; i < corps.size(); i++)
+        {
+            if (memeCase(head, corps.get(i)))
+                return true;
+        }
+        return false;
+    }
+
+    /**
+     * Petite fonction pour vérifier si des bouts d'agents sont sur la même case
+     * @param a Une position
+     * @param b Une autre position
+     * @return vrai si les deux position sont les même
+     */
+    private boolean memeCase(Position a, Position b)
+    {
+        return a.getX() == b.getX() && a.getY() == b.getY();
     }
 }
