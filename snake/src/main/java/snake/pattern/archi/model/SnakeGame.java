@@ -456,7 +456,6 @@ public class SnakeGame extends Game
      * 
      * @param head 
      * @param corps
-     * @param debut
      * @return
      */
     private boolean toucheSegments(Position head, List<Position> corps)
