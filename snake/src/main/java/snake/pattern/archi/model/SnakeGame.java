@@ -117,8 +117,8 @@ public class SnakeGame extends Game
         inBound();
         gererObjets();
         gererCollisions();
-        
         notifierObservateurs();
+        gererFin();
     }
 
 
@@ -478,5 +478,12 @@ public class SnakeGame extends Game
     private boolean memeCase(Position a, Position b)
     {
         return a.getX() == b.getX() && a.getY() == b.getY();
+    }
+
+    private void gererFin()
+    {
+        if (agents.isEmpty()) 
+            gameOver();
+            
     }
 }
