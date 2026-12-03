@@ -115,8 +115,9 @@ public class SnakeGame extends Game
         }
         gererMurs();
         inBound();
-        gererCollisions();
         gererObjets();
+        gererCollisions();
+        
         notifierObservateurs();
     }
 
@@ -244,14 +245,14 @@ public class SnakeGame extends Game
             {
                 agent.setSick(true);
                 objets.remove(objet);
-                logger.info("Snake malade pour 20 tours");
+                logger.debug("Snake malade pour 20 tours");
             }
 
             case INVINCIBILITY_BALL ->
             {
                 agent.setInvincible(true);
                 objets.remove(objet);
-                logger.info("Snake invincible pour 20 tours");
+                logger.debug("Snake invincible pour 20 tours");
             }
             case BOX -> 
             {
@@ -353,15 +354,11 @@ public class SnakeGame extends Game
         }
 
         objets.add(new Objet(pos.getX(), pos.getY(), type));
-        logger.info("{} généré en ({}, {})", type, pos.getX(), pos.getY());
+        logger.debug("{} généré en ({}, {})", type, pos.getX(), pos.getY());
     }
 
     private void gererMurs()
     {
-        boolean[][] murs = inputMap.get_walls();
-
-        //logger.warn("MURS : {}", Arrays.deepToString(murs));
-
         Iterator<Agent> it = agents.iterator();
         while (it.hasNext())
         {
@@ -428,8 +425,8 @@ public class SnakeGame extends Game
 
             if (autre == agent)
             {
-                // Son propre corps, sans la tête (index 0)
-                if (toucheSegments(head, corps ))
+                // Son propre corps, sans la tête
+                if (toucheSegments(head, corps))
                 {
                     logger.info("Snake détruit : collision avec son propre corps");
                     return true;
