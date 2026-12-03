@@ -1,6 +1,7 @@
 package snake.pattern.archi.model;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
@@ -106,12 +107,15 @@ public class SnakeGame extends Game
     {
         
         logger.info("Tour {} du jeu en cours", curentTurn);
+        
         for (Agent agent : agents) 
         {
+            agent.updateState();
             agent.getStrategie().moveAgent(agent); // retourne une AgentAction (à utiliser dans )
         }
         gererMurs();
         inBound();
+        gererCollisions();
         gererObjets();
         notifierObservateurs();
     }
@@ -356,18 +360,36 @@ public class SnakeGame extends Game
     {
         boolean[][] murs = inputMap.get_walls();
 
+        //logger.warn("MURS : {}", Arrays.deepToString(murs));
+
         Iterator<Agent> it = agents.iterator();
         while (it.hasNext())
         {
             Agent agent = it.next();
             Position head = agent.getPosition().getFirst();
 
-            if (murs[head.getX()][head.getY()] && !agent.isInvincible())
+            if (estMur(head.getX(), head.getY()) && !agent.isInvincible())
             {
                 logger.info("Snake détruit contre un mur en ({}, {})", head.getX(), head.getY());
                 it.remove();
             }
         }
+    }
+
+    /**
+     * Eviter les OutOfBound quand il n'y a pas de mur sur la carte
+     * @param x
+     * @param y
+     * @return
+     */
+    private boolean estMur(int x, int y)
+    {
+        boolean[][] murs = inputMap.get_walls();
+
+        if (murs == null || x < 0 || x >= murs.length || y < 0 || y >= murs[x].length)
+            return false;
+
+        return murs[x][y];
     }
 
     /**
