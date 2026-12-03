@@ -8,9 +8,9 @@ import javax.swing.*;
 import snake.pattern.archi.view.Panel.PanelSnakeGame;
 import snake.pattern.objets.Objet;
 import snake.pattern.utils.Observateur;
-import snake.pattern.archi.SnakeGame;
 import snake.pattern.archi.controller.AbstractController;
 import snake.pattern.archi.model.InputMap;
+import snake.pattern.archi.model.SnakeGame;
 
 import java.awt.*;
 import java.util.ArrayList;

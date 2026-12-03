@@ -1,4 +1,4 @@
-package snake.pattern.archi;
+package snake.pattern.archi.model;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -12,7 +12,6 @@ import snake.pattern.agent.Agent;
 import snake.pattern.agent.Fabrique;
 import snake.pattern.agent.FabriqueSnake;
 import snake.pattern.agent.strategie.RandomStrategie;
-import snake.pattern.archi.model.InputMap;
 import snake.pattern.objets.Objet;
 import snake.pattern.utils.enumTypes.ColorSnake;
 import snake.pattern.utils.enumTypes.ItemType;
@@ -100,7 +99,7 @@ public class SnakeGame extends Game
 
     /**    (non-Javadoc)
      * Notifier les vues d'un nouveau tour
-     * @see snake.pattern.archi.Game#takeTurn()
+     * @see snake.pattern.archi.model.Game#takeTurn()
      */
     @Override
     protected void takeTurn() 

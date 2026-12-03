@@ -6,9 +6,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import snake.pattern.Test;
-import snake.pattern.archi.SimpleGame;
 import snake.pattern.archi.controller.AbstractController;
 import snake.pattern.archi.controller.ControllerSimpleGame;
+import snake.pattern.archi.model.SimpleGame;
 import snake.pattern.utils.Observable;
 import snake.pattern.utils.Observateur;
 import snake.pattern.utils.CommandStates.StartingState;

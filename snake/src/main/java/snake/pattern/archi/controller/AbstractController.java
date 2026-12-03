@@ -1,6 +1,6 @@
 package snake.pattern.archi.controller;
 
-import snake.pattern.archi.Game;
+import snake.pattern.archi.model.Game;
 
 /**
  * Controlleur abstrait du modèle MVC

@@ -3,7 +3,7 @@ package snake.pattern.archi.controller;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import snake.pattern.archi.SnakeGame;
+import snake.pattern.archi.model.SnakeGame;
 import snake.pattern.archi.view.ViewCommand;
 import snake.pattern.archi.view.ViewSnakeGame;
 

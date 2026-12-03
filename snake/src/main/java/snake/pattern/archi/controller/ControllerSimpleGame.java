@@ -3,8 +3,8 @@ package snake.pattern.archi.controller;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import snake.pattern.archi.Game;
-import snake.pattern.archi.SimpleGame;
+import snake.pattern.archi.model.Game;
+import snake.pattern.archi.model.SimpleGame;
 import snake.pattern.archi.view.ViewCommand;
 import snake.pattern.archi.view.ViewSimpleGame;
 

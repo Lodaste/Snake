@@ -1,4 +1,4 @@
-package snake.pattern.archi;
+package snake.pattern.archi.model;
 
 import java.util.ArrayList;
 import java.util.List;
