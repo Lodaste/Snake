@@ -37,6 +37,8 @@ public abstract class Agent
     public abstract boolean isSick();
     public abstract void setSick(boolean isSick);
 
+    public abstract void updateState();
+
     
 
     public SnakeStrategie getStrategie() {

@@ -9,7 +9,7 @@
     </filter>
     <encoder>
       <charset>UTF-8</charset>
-      <pattern>%n%d{HH:mm:ss} [%thread] %highlight(%-5level) %highlight(%logger{36})  %n    ligne : %highlight(%L) %highlight(---) %msg %highlight(---) %n%n</pattern>
+      <pattern>%n%d{HH:mm:ss} [%thread] %highlight(%-5level) %highlight(%logger{36}) ligne : %highlight(%L) %highlight(---) %msg %highlight(---) %n%n</pattern>
     </encoder>
   </appender>
 

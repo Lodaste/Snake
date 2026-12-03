@@ -96,16 +96,19 @@ public class Snake extends Agent
 		if (toursMalade > 0)
 		{
 			toursMalade--;
-			if (toursMalade == 0)
-				isSick = false;
+			
 		}
+		if (toursMalade == 0)
+			isSick = false;
 
 		if (toursInvincible > 0)
 		{
 			toursInvincible--;
-			if (toursInvincible == 0)
-				isInvincible = false;
+			
 		}
+		if (toursInvincible == 0)
+			isInvincible = false;
+		logger.debug("{}, {}", toursInvincible, toursMalade );
 	}
 
 	public static Logger getLogger() {
@@ -133,7 +136,12 @@ public class Snake extends Agent
 	}
 
 	public void setInvincible(boolean isInvincible) {
-		if(isInvincible) toursInvincible = 20;
+		if(isInvincible) 
+		{
+			toursInvincible = 20;
+			logger.debug("INVINCIBLE");
+		}
+			
 		this.isInvincible = isInvincible;
 	}
 
@@ -142,7 +150,11 @@ public class Snake extends Agent
 	}
 
 	public void setSick(boolean isSick) {
-		if(isSick) toursInvincible = 20;
+		if(isSick) 
+		{
+			toursMalade = 20;
+			logger.debug("MALADE");
+		}
 		this.isSick = isSick;
 	}
 
