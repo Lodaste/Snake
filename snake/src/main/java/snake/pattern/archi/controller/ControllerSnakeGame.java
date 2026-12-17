@@ -60,6 +60,6 @@ public class ControllerSnakeGame extends AbstractController
     @Override 
     public void setSpeed(double speed)
     {
-        game.setTime((long) speed * 1000);
+        game.setTime((long) speed);
     }
 }

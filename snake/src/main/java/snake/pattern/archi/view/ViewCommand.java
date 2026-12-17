@@ -1,6 +1,8 @@
 package snake.pattern.archi.view;
 
 import javax.swing.*;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -43,6 +45,8 @@ public class ViewCommand implements Observateur
     JButton stepButton;
 
     ViewCommandState viewCommandState;
+
+    JSlider turnsSlider;
 
     AbstractController controller;
 
@@ -95,6 +99,13 @@ public class ViewCommand implements Observateur
         Icon stepIcon = new ImageIcon("snake/src/main/resources/icons/icon_step.png");
         stepButton = new JButton(stepIcon);
 
+        turnsSlider = new JSlider(1, 10, 1);
+
+        turnsSlider.setPaintTicks(true);
+        turnsSlider.setPaintLabels(true);
+        turnsSlider.setPaintTrack(true);
+        turnsSlider.setMajorTickSpacing(1);
+
 
         /**
          * Ajout d'actions pour les boutons
@@ -131,6 +142,16 @@ public class ViewCommand implements Observateur
             }
         });
 
+        turnsSlider.addChangeListener(new ChangeListener() {
+            @Override
+            public void stateChanged(ChangeEvent e) 
+            {
+                controller.setSpeed(1000 / turnsSlider.getValue() );
+                logger.debug("Nombre de tours par scondes : {} ({})", turnsSlider.getValue(), 1000 / turnsSlider.getValue());
+            }
+        });
+      
+
         //Ajouter les boutons au premier conteneur
         buttonsPanel.add(restartButton);
         buttonsPanel.add(playButton);
@@ -143,12 +164,7 @@ public class ViewCommand implements Observateur
         subTurnsPanel.setLayout(new GridLayout(2, 1));
 
         JLabel turnsSec = new JLabel("Nobre de tours par secondes", JLabel.CENTER);
-        JSlider turnsSlider = new JSlider(1, 10, 1);
-
-        turnsSlider.setPaintTicks(true);
-        turnsSlider.setPaintLabels(true);
-        turnsSlider.setPaintTrack(true);
-        turnsSlider.setMajorTickSpacing(1);
+        
 
         //Ajouter les éléments au conteneur
         subTurnsPanel.add(turnsSec);
