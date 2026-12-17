@@ -3,7 +3,7 @@ package snake.pattern.archi.controller;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import snake.pattern.archi.SnakeGame;
+import snake.pattern.archi.model.SnakeGame;
 import snake.pattern.archi.view.ViewCommand;
 import snake.pattern.archi.view.ViewSnakeGame;
 
@@ -60,6 +60,6 @@ public class ControllerSnakeGame extends AbstractController
     @Override 
     public void setSpeed(double speed)
     {
-        game.setTime((long) speed * 1000);
+        game.setTime((long) speed);
     }
 }

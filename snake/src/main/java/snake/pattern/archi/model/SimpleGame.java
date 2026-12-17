@@ -1,4 +1,4 @@
-package snake.pattern.archi;
+package snake.pattern.archi.model;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -35,7 +35,7 @@ public class SimpleGame extends Game
 
     /**    (non-Javadoc)
      * Notifier les vues d'un nouveau tour
-     * @see snake.pattern.archi.Game#takeTurn()
+     * @see snake.pattern.archi.model.Game#takeTurn()
      */
     @Override
     protected void takeTurn() 

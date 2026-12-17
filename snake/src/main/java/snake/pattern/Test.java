@@ -1,12 +1,12 @@
 package snake.pattern;
 
-import snake.pattern.archi.Game;
-import snake.pattern.archi.SimpleGame;
-import snake.pattern.archi.SnakeGame;
 import snake.pattern.archi.controller.AbstractController;
 import snake.pattern.archi.controller.ControllerSimpleGame;
 import snake.pattern.archi.controller.ControllerSnakeGame;
+import snake.pattern.archi.model.Game;
 import snake.pattern.archi.model.InputMap;
+import snake.pattern.archi.model.SimpleGame;
+import snake.pattern.archi.model.SnakeGame;
 import snake.pattern.archi.view.ViewCommand;
 import snake.pattern.archi.view.ViewSimpleGame;
 
@@ -32,7 +32,7 @@ public class Test
         logger.error("test");
         */
 
-        SnakeGame snakeGame = new SnakeGame(50, Long.valueOf(500), new InputMap("snake/src/main/resources/layouts/smallArenaNoWall.lay"));
+        SnakeGame snakeGame = new SnakeGame(500, Long.valueOf(1000), new InputMap("snake/src/main/resources/layouts/smallArenaNoWall.lay"), (float) 1.0);
         //snake/src/main/resources/layouts/smallArenaNoWall.lay
         //snake/src/main/resources/layouts/aloneNoWall.lay
         ControllerSnakeGame controllerSnakeGame = new ControllerSnakeGame(snakeGame);
