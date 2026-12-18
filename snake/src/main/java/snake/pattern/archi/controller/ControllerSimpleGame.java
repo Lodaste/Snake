@@ -7,6 +7,7 @@ import snake.pattern.archi.model.Game;
 import snake.pattern.archi.model.SimpleGame;
 import snake.pattern.archi.view.ViewCommand;
 import snake.pattern.archi.view.ViewSimpleGame;
+import snake.pattern.utils.enumTypes.AgentAction;
 
 /**
  * Classe concrète de controlleur pour les tests initiaux
@@ -60,5 +61,11 @@ public class ControllerSimpleGame extends AbstractController
     public void setSpeed(double speed)
     {
         game.setTime((long) speed * 1000);
+    }
+
+    @Override
+    public void setActionInterfaceGraphique(AgentAction moveUp) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setActionInterfaceGraphique'");
     }
 }

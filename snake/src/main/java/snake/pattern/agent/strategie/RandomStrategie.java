@@ -42,7 +42,7 @@ public class RandomStrategie implements SnakeStrategie
      * Méthode qui détermine le mouvement d'un agent et met à jour sa position
      * @see snake.pattern.agent.strategie.SnakeStrategie#moveAgent(snake.pattern.agent.Agent)
      */
-    public void moveAgent(Agent agent)
+    public void moveAgent(Agent agent, AgentAction actionInterfaceGraphique)
     {
         Random random = new Random();
         int nombreAleatoire;

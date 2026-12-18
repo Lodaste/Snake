@@ -15,10 +15,13 @@ import snake.pattern.utils.Observable;
 import snake.pattern.utils.Observateur;
 import snake.pattern.utils.CommandStates.StartingState;
 import snake.pattern.utils.CommandStates.ViewCommandState;
+import snake.pattern.utils.enumTypes.AgentAction;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
+import java.lang.ModuleLayer.Controller;
 
 /**
  * Classe permttant l'affichage de comandes pour contrôler une partie
@@ -74,6 +77,8 @@ public class ViewCommand implements Observateur
         JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new GridLayout(2, 1));
 
+        installerKeyBindings(mainPanel);
+
         JPanel buttonsPanel = new JPanel();
         buttonsPanel.setLayout(new GridLayout(1, 4));
 
@@ -106,6 +111,12 @@ public class ViewCommand implements Observateur
         turnsSlider.setPaintTrack(true);
         turnsSlider.setMajorTickSpacing(1);
 
+        // Retirer les liaisons flèches du slider 
+        javax.swing.InputMap imSlider = turnsSlider.getInputMap(JComponent.WHEN_FOCUSED);
+        imSlider.put(KeyStroke.getKeyStroke(KeyEvent.VK_UP, 0),    "none");
+        imSlider.put(KeyStroke.getKeyStroke(KeyEvent.VK_DOWN, 0),  "none");
+        imSlider.put(KeyStroke.getKeyStroke(KeyEvent.VK_LEFT, 0),  "none");
+        imSlider.put(KeyStroke.getKeyStroke(KeyEvent.VK_RIGHT, 0), "none");
 
         /**
          * Ajout d'actions pour les boutons
@@ -215,4 +226,30 @@ public class ViewCommand implements Observateur
     public void setViewCommandState(ViewCommandState viewCommandState) {
         this.viewCommandState = viewCommandState;
     }
+
+    private void installerKeyBindings(JComponent composant)
+    {
+        // Attention : ici on utilise javax.swing.InputMap, pas ta classe InputMap du modèle
+        javax.swing.InputMap im = composant.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW);
+        javax.swing.ActionMap am = composant.getActionMap();
+
+        liaison(im, am, KeyEvent.VK_UP,    "haut",   AgentAction.MOVE_UP);
+        liaison(im, am, KeyEvent.VK_DOWN,  "bas",    AgentAction.MOVE_DOWN);
+        liaison(im, am, KeyEvent.VK_LEFT,  "gauche", AgentAction.MOVE_LEFT);
+        liaison(im, am, KeyEvent.VK_RIGHT, "droite", AgentAction.MOVE_RIGHT);
+    }
+
+private void liaison(javax.swing.InputMap im, javax.swing.ActionMap am, int touche, String nom, AgentAction action)
+{
+    im.put(KeyStroke.getKeyStroke(touche, 0), nom);   // touche -> nom
+    am.put(nom, new AbstractAction()                  // nom -> action
+    {
+        @Override
+        public void actionPerformed(ActionEvent e)
+        {
+            controller.setActionInterfaceGraphique(action);
+            logger.info("{}", action);
+        }
+    });
+}
 }

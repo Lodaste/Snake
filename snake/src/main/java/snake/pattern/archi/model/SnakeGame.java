@@ -13,7 +13,10 @@ import snake.pattern.agent.Agent;
 import snake.pattern.agent.Fabrique;
 import snake.pattern.agent.FabriqueSnake;
 import snake.pattern.agent.strategie.RandomStrategie;
+import snake.pattern.agent.strategie.SnakeStrategie;
+import snake.pattern.agent.strategie.UserInputStrategy;
 import snake.pattern.objets.Objet;
+import snake.pattern.utils.enumTypes.AgentAction;
 import snake.pattern.utils.enumTypes.ColorSnake;
 import snake.pattern.utils.enumTypes.ItemType;
 import snake.pattern.utils.features.FeaturesItem;
@@ -33,14 +36,18 @@ public class SnakeGame extends Game
     private final Random random = new Random();
 
 
+    AgentAction actionInterfaceGraphique;
+
     InputMap inputMap;
 
     List<Agent> agents;
     List<Objet> objets;
 
     float probaObjetAleatoire;
+
+    SnakeStrategie[] strategies;
     
-    public SnakeGame (int maxTurn, Long time, InputMap inputMap, float probaObjetAleatoire)
+    public SnakeGame (int maxTurn, Long time, InputMap inputMap, float probaObjetAleatoire, SnakeStrategie... strategies)
     {
         super(maxTurn, time);
         this.inputMap = inputMap;
@@ -87,10 +94,19 @@ public class SnakeGame extends Game
          */
         agents.clear();
         Fabrique fabrique = new FabriqueSnake();
+        int i = 0;
         for (FeaturesSnake snakeInfo : inputMap.getStart_snakes()) 
         {
             logger.debug("creation snake");
-            agents.add(fabrique.créerAgent(snakeInfo, new RandomStrategie()));
+            //Utiliser les strategies passées en paramêtre
+            SnakeStrategie strategie;
+            if (strategies.length > 0) 
+                strategie = strategies[i % strategies.length];
+            else
+                strategie = new UserInputStrategy();
+            
+            agents.add(fabrique.créerAgent(snakeInfo, strategie));
+            i++;
         }
 
         logger.debug("agent snake : {} ", agents.toArray());
@@ -111,7 +127,7 @@ public class SnakeGame extends Game
         for (Agent agent : agents) 
         {
             agent.updateState();
-            agent.getStrategie().moveAgent(agent); // retourne une AgentAction (à utiliser dans )
+            agent.getStrategie().moveAgent(agent, actionInterfaceGraphique); // retourne une AgentAction (à utiliser dans )
         }
         gererMurs();
         inBound();
@@ -484,5 +500,14 @@ public class SnakeGame extends Game
         if (agents.isEmpty()) 
             gameOver();
             
+    }
+
+    /**
+     * Action depuis l'interface graphique
+     * @param actionInterfaceGraphique une action utilisable par un agent
+     */
+    public void setActionInterfaceGraphique(AgentAction actionInterfaceGraphique)
+    {
+        this.actionInterfaceGraphique = actionInterfaceGraphique;
     }
 }

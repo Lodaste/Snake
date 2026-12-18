@@ -6,6 +6,7 @@ import org.slf4j.LoggerFactory;
 import snake.pattern.archi.model.SnakeGame;
 import snake.pattern.archi.view.ViewCommand;
 import snake.pattern.archi.view.ViewSnakeGame;
+import snake.pattern.utils.enumTypes.AgentAction;
 
 /**
  * Controlleur concret pour le SnakeGame
@@ -62,4 +63,14 @@ public class ControllerSnakeGame extends AbstractController
     {
         game.setTime((long) speed);
     }
+
+    /**
+     * Transférer une action depuis l'interface graphique vers le jeu
+     * @param actionInterfaceGraphique une action utilisable par un agent
+     */
+    public void setActionInterfaceGraphique(AgentAction ActionInterfaceGraphique)
+    {
+        game.setActionInterfaceGraphique(ActionInterfaceGraphique);
+    }
 }
+

@@ -1,6 +1,7 @@
 package snake.pattern.archi.controller;
 
 import snake.pattern.archi.model.Game;
+import snake.pattern.utils.enumTypes.AgentAction;
 
 /**
  * Controlleur abstrait du modèle MVC
@@ -37,6 +38,12 @@ public abstract class AbstractController
     public Game getGame() {
         return game;
     }
+
+    /**
+     * Transférer une action depuis l'interface graphique vers le jeu
+     * @param actionInterfaceGraphique une action utilisable par un agent
+     */
+    public abstract void setActionInterfaceGraphique(AgentAction moveUp);
 
     
 }

@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import snake.pattern.Test;
+import snake.pattern.utils.enumTypes.AgentAction;
 
 /**
  * Classe concrète implémentant un patron de méthode, exemple textuel du déroulement du jeu
@@ -50,5 +51,11 @@ public class SimpleGame extends Game
     {
         isRunning = false;
         logger.info("Fin de la partie");
+    }
+
+    @Override
+    public void setActionInterfaceGraphique(AgentAction actionInterfaceGraphique) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setActionInterfaceGraphique'");
     }
 }

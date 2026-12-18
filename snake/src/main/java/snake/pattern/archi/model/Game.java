@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 
 import snake.pattern.utils.Observable;
 import snake.pattern.utils.Observateur;
+import snake.pattern.utils.enumTypes.AgentAction;
 
 
 /**
@@ -175,6 +176,12 @@ public abstract class Game extends Observable implements Runnable
     public int getMaxTurn() {
         return maxTurn;
     }
+
+    /**
+     * Enregistrer une action depuis l'interface graphique
+     * @param actionInterfaceGraphique une action utilisable par un agent
+     */
+    public abstract void setActionInterfaceGraphique(AgentAction actionInterfaceGraphique);
 
     
 }
