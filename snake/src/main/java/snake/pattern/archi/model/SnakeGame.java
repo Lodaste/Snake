@@ -52,6 +52,7 @@ public class SnakeGame extends Game
         super(maxTurn, time);
         this.inputMap = inputMap;
         this.probaObjetAleatoire = probaObjetAleatoire;
+        this.strategies = strategies;
         agents = new ArrayList<>();
         objets = new ArrayList<>();
 

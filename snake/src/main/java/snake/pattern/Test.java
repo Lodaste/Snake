@@ -1,5 +1,7 @@
 package snake.pattern;
 
+import snake.pattern.agent.strategie.RandomStrategie;
+import snake.pattern.agent.strategie.UserInputStrategy;
 import snake.pattern.archi.controller.AbstractController;
 import snake.pattern.archi.controller.ControllerSimpleGame;
 import snake.pattern.archi.controller.ControllerSnakeGame;
@@ -32,7 +34,7 @@ public class Test
         logger.error("test");
         */
 
-        SnakeGame snakeGame = new SnakeGame(500, Long.valueOf(1000), new InputMap("snake/src/main/resources/layouts/smallArenaNoWall.lay"), (float) 1.0);
+        SnakeGame snakeGame = new SnakeGame(500, Long.valueOf(1000), new InputMap("snake/src/main/resources/layouts/smallArenaNoWall.lay"), (float) 1.0, new UserInputStrategy(), new RandomStrategie());
         //snake/src/main/resources/layouts/smallArenaNoWall.lay
         //snake/src/main/resources/layouts/aloneNoWall.lay
         ControllerSnakeGame controllerSnakeGame = new ControllerSnakeGame(snakeGame);
